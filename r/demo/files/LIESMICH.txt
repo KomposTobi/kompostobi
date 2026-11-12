@@ -1,0 +1,104 @@
+Kompostobi liest Orte – Standortlesung
+========================================
+
+Automatisch erzeugt aus offenen Daten. Keine Vermessung, kein Gutachten, keine Grundlage für Genehmigungen.
+
+Kurzlesung:
+Die Fläche (2,38 ha) ist leicht geneigt (im Mittel 11,5 %, 18,4 m Höhenunterschied) und zeigt überwiegend nach S (158°). Rund 12 % liegen über 20 % Neigung: dort versickert Wasser schlechter und Erdarbeiten brauchen besondere Vorsicht. Von oberhalb fließt bei Starkregen Wasser aus einem Einzugsgebiet von bis zu etwa 10,6 ha durch die Fläche – eine Chance zum Bremsen, Verteilen und Versickern, aber auch ein Erosionsthema. Mulden und Bereiche mit hohem Feuchteindex deuten auf Stellen, an denen sich Wasser sammelt – ob der Unterboden staut, klärt nur eine Spatenprobe. Im Winter liegt ein großer Teil der Fläche im Schatten von Gelände, Gebäuden oder Bäumen. Gehölze in und um die Fläche liefern jedes Jahr Laub und Schnittgut. Bleibt es vor Ort – als Mulch, Kompost oder Benjeshecke – spart das Wege und füttert den Boden. Ein Teil der Fläche ist bebaut – Dachwasser ist eine leicht nutzbare Wasserquelle.
+
+Offene Fragen:
+- Hält der Unterboden Wasser auf (Staunässe, Pseudogley)? Eine Spatenprobe an der feuchtesten Stelle klärt das.
+- Wohin läuft das Wasser bei Starkregen – und wo könnte es langsamer werden, sich verteilen und versickern?
+- Welche Hangteile über 20 % brauchen Schutz vor Erosion, bevor gepflanzt oder gegraben wird?
+- Wohin mit dem Laub? Wie viel Schnittgut fällt pro Jahr an, und wer pflegt Mulchringe und Hecke?
+- Welche Bereiche bleiben im Winter schattig und eignen sich eher für Schattenpflanzen oder Lager?
+
+Inhalt:
+- standortlesung.pdf  alle Karten + Steckbrief
+- karten/*.png  Karten fürs Handy
+- daten/*.tif  Höhenmodell und Hangneigung (EPSG:31254, 1 m)
+- daten/*.geojson  Fläche und Biomasse-Vorschläge (WGS84)
+- quellen.csv  Quellen, Lizenzen, Auflösung
+
+Kennzahlen:
+{
+ "area_m2": 23813.472666152895,
+ "area_ha": 2.3813472666152893,
+ "elev_min": 602.046630859375,
+ "elev_max": 620.4810791015625,
+ "elev_mean": 610.831787109375,
+ "elev_range": 18.4344482421875,
+ "elev_min_view": 591.7868041992188,
+ "elev_max_view": 634.8855590820312,
+ "slope_mean": 11.519746780395508,
+ "slope_gt20": 12.214477662075915,
+ "slope_shares": [
+  20.062143097077595,
+  48.53879744709439,
+  19.184581793752102,
+  9.01074907625126,
+  3.2037285858246554
+ ],
+ "aspect_dominant": "S (158°)",
+ "aspect_shares": {
+  "N": 1.9734632180047027,
+  "NO": 0.6634195498824319,
+  "O": 4.862277460530735,
+  "SO": 34.88831037957675,
+  "S": 42.21531743365804,
+  "SW": 4.425596237823312,
+  "W": 0.42408464897547865,
+  "NW": 0.39889150151158886,
+  "flach": 10.14863957003695
+ },
+ "max_catchment_m2": 105548.0,
+ "sink_share": 0.6340275445078938,
+ "twi_wet_share": 16.295767551226067,
+ "cold_share": 0.8775613033254954,
+ "woody_share": 78.45985891837421,
+ "woody_near_m2": 31620.0,
+ "building_share": 15.170473631172321,
+ "landcover_shares": {
+  "Baumbestand": 75.81457843466578,
+  "Bebaut": 24.185421565334227
+ },
+ "n_compost_spots": 3,
+ "benjes_m": 47.072531061624865,
+ "dem_source": "Land Tirol – tiris, Digitales Geländemodell 50 cm (ALS)",
+ "dem_resolution": "1 m (aus 50 cm)",
+ "grid_res_m": 1.0,
+ "epsg": 31254,
+ "input_kind": "polygon",
+ "center_lon": 11.37811531213192,
+ "center_lat": 47.267717314487626,
+ "sun_mean": 0.2910071015357971,
+ "sun_text": "21.12.: im Mittel 29 % der Tageslichtzeit besonnt (8,0 h Tag)"
+}
+
+Klimaszenario: Stark – ÖKS15 RCP8.5, 2071–2100
+
+Erster Vegetationsvorschlag:
+- Sauerkirsche (Prunus cerasus): Gilt als anspruchsloser und trockenheitsfester als die Süßkirsche – nicht in die feuchtesten Mulden setzen; trockenheitsverträglich – wichtig, weil der Sommer laut ÖKS15 nicht zuverlässig nasser wird.
+- Kornelkirsche (Cornus mas): Frühblühend, aber blütenhart; trockenheitsverträglich und als freie Hecke nutzbar – nicht in die feuchtesten Mulden setzen; trockenheitsverträglich – wichtig, weil der Sommer laut ÖKS15 nicht zuverlässig nasser wird.
+- Grauerle (Alnus incana): Klassischer Stickstoffsammler und Pionier; hält auch feuchtere Lagen aus – entspricht Ihren Bedürfnissen: Wasser halten, wenig Pflege.
+- Walderdbeere (Fragaria vesca): Niedrige Decke für den Traufbereich; Nutzen und Bodenschutz zugleich – entspricht Ihren Bedürfnissen: Obst und Gemüse, wenig Pflege; für den Traufbereich bestehender Gehölze geeignet (Halbschatten, kurzer Weg zum Laub).
+- Beinwell (Symphytum officinale / S. × uplandicum): Liefert schnittbares Mulchmaterial; steht gerne frisch bis feucht und kann sich ausbreiten – entspricht Ihren Bedürfnissen: wenig Pflege, Wasser halten.
+- Gewöhnlicher Liguster (Ligustrum vulgare): Schnittverträglich und trockenheitsfest; Beeren für Menschen ungeeignet – nicht in die feuchtesten Mulden setzen; trockenheitsverträglich – wichtig, weil der Sommer laut ÖKS15 nicht zuverlässig nasser wird.
+- Felsenbirne (Amelanchier ovalis / A. lamarckii): Kommt mit eher trockenen, durchlässigen Standorten zurecht – nicht in die feuchtesten Mulden setzen; trockenheitsverträglich – wichtig, weil der Sommer laut ÖKS15 nicht zuverlässig nasser wird.
+- Johannisbeere (Ribes rubrum / R. nigrum): Verträgt Halbschatten – typische Art für den Traufbereich bestehender Bäume – entspricht Ihren Bedürfnissen: Obst und Gemüse, wenig Pflege; für den Traufbereich bestehender Gehölze geeignet (Halbschatten, kurzer Weg zum Laub).
+- Balkan-Storchschnabel (Geranium macrorrhizum): Bewährte, pflegearme Decke für trockeneren Gehölzrand – nicht in die feuchtesten Mulden setzen; trockenheitsverträglich – wichtig, weil der Sommer laut ÖKS15 nicht zuverlässig nasser wird.
+- Marille (Prunus armeniaca): Wärmeliebend und frühblühend – in Kaltluftlagen und ohne Spätfrostschutz unsicher – nicht in die feuchtesten Mulden setzen; im Winter liegt viel Fläche im Schatten – sonnenhungrige Arten in die offeneren Teile.
+
+Maßnahmen:
+- Mulchringe im Traufbereich: Mulch unter dem Kronenrand hält Feuchte, unterdrückt Beikraut und füttert den Boden – genau dort, wo Laub sowieso anfällt Au.
+- Laub und Schnittgut am Ort lassen: Was hier wächst, ist die nächste Bodendecke. Abfahren kostet Wege und entzieht dem Boden Material.
+- Kompost- oder Mulchlager anlegen: Kurze Wege vom Anfallort zur Verwendung – die automatisch markierten Stellen sind nur ein erster Vorschlag Es.
+- Benjeshecke aus Schnittgut: Schnittgut wird zur Hecke: Lebensraum, Sichtschutz und ein Ort für die Biomasse ohne Transport zur Anlage Au.
+- Mulde oder Rückhalt auf flachen Teilen: Wasser verlangsamen, verteilen und versickern – aber nur wo die Neigung unter 20 % liegt. Darüber sind Erdarbeiten kritisch und brauchen eine Prüfung vor Ort Es gibt erkennbare Fließwege aus dem Umland – eine Chance zum Bremsen, aber nur auf den flachen Teilen. ein nennenswerter Teil ist flacher als 12 %
+- Keine ungesicherten Erdbauten am Steilhang: Über 20 % Neigung: Versickerung und Erdbau sind kritisch – zuerst sichern und vor Ort prüfen, nicht zuerst graben Rund 12 % der Fläche liegen über 20 % Neigung.
+- Dachwasser nutzen: Dachflächen liefern leicht fassbares Wasser für Tonnen oder eine Zisterne; der Überlauf gehört an eine versickerungsfähige Stelle Etwa 15 % der Fläche sind bebaut. Ei.
+- Schattenlagen staffeln: Eine höhere Schicht (Baum, Pergola, hohe Strauchlage) kühlt den Boden und die Aufenthaltsflächen – besonders in wärmeren Szenarien Wä.
+- Offenen Boden dauerhaft decken: Eine Decke aus Mulch oder bodendeckenden Stauden mindert Verdunstung und Verschlämmung und spart Jäten.
+- Beeren und Wildgemüse am Trauf: Der Kronenrand ist halbschattig und oft schon mulchfähig – ein Ort für Beeren und Wildgemüse, nahe am Anfall von Laub Ge.
+
+Automatisch erzeugter erster Vorschlag aus Standortkennzahlen, Ihrem Klimaszenario und einem editierbaren Pflanzen- und Maßnahmenkatalog. Kein Pflanzplan, keine Sortenempfehlung, keine Bemessung und kein Ersatz für eine Begehung. Die Klimazahlen sind österreichweite ÖKS15-Mediane, nicht für dieses Grundstück gerechnet.

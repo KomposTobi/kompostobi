@@ -1,0 +1,95 @@
+<!doctype html><html lang="de-AT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kompostobi liest Orte</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Kompostobi liest Orte: Wir helfen Ihnen, die Bedingungen Ihres Grundstücks zu verstehen, und entwickeln mit Ihnen eine maßgeschneiderte Gestaltung. Zahl, was Ihnen die Lesung wert ist.">
+<link rel="stylesheet" href="static/style.css"></head><body>
+<div class="test-banner" role="status">Testversion – Bestellungen sind noch nicht aktiv. Dies ist eine statische Vorschau ohne Server. Bei Interesse schreiben Sie an <a href="mailto:tobias.piegger@students.boku.ac.at">tobias.piegger@students.boku.ac.at</a>.</div>
+
+<header class="site"><div class="wrap"><a class="brand" href="./">Kompostobi <small>liest Orte</small></a>
+<nav><a href="#angebot">Angebot</a><a href="#ablauf">Ablauf</a><a href="#tobias">Über mich</a><a href="bestellen/">Ort einreichen</a></nav></div></header>
+<main>
+<div class="wrap hero grid g2" style="align-items:center">
+ <div>
+  <p class="muted small" style="font-family:system-ui;letter-spacing:1px;text-transform:uppercase">Kompostobi liest Orte</p>
+  <h1>Lesen Sie Ihren Ort, bevor Sie graben.</h1>
+  <p class="lead">Wir helfen Ihnen, die biophysischen Bedingungen Ihres Grundstücks zu verstehen – und entwickeln mit Ihnen eine Gestaltung, die mit möglichst wenig Aufwand möglichst viel von dem erfüllt, was Sie brauchen.</p>
+  <p><a class="btn" href="bestellen/">Ort einreichen</a> &nbsp; <a class="btn alt" href="#beispiel">Beispiel ansehen</a></p>
+  <p class="small muted">Die Karten gibt es zum selbst gewählten Beitrag – auch 0&nbsp;€.</p>
+ </div>
+ <figure><img class="photo" src="static/img/chop-and-drop.jpg" alt="Skizze: Chop &amp; Drop – Schnittgut bleibt als Mulch am Ort"><figcaption>Chop &amp; Drop: was am Ort wächst, bleibt am Ort.</figcaption></figure>
+</div>
+
+<section><div class="wrap grid g2">
+ <div><h2>Erst verstehen, dann gestalten</h2>
+ <p>Viele Gärten werden gegen den Ort geplant: Beete im Fließweg, Obstbäume in der Kältemulde, Schnittgut im Anhänger zur Kompostieranlage, während daheim der Boden hungert.</p>
+ <p>Dabei verrät das Gelände schon viel, bevor man den Spaten ansetzt. Offene Höhendaten – in Tirol sogar mit 50 cm Auflösung – zeigen, wie Wasser über die Fläche läuft, wo es steil wird und wo sich Feuchte und Kaltluft sammeln.</p></div>
+ <div class="note"><strong>Die Karten sind die Grundlage, nicht der Plan.</strong><br>Sie zeigen, was offene Daten über Ihren Ort wissen – und benennen ehrlich, was sie nicht sehen: Boden, Staunässe, Leitungen, Mikroklima, Geschichte. Dafür braucht es Spaten, Augen und ein Gespräch.</div>
+</div></section>
+
+<section id="beispiel"><div class="wrap">
+ <h2>Was Sie bekommen</h2>
+ <p>Ein Paket aus fürs Handy lesbaren Karten (PNG), einem PDF mit Steckbrief und den Rohdaten (GeoTIFF, GeoJSON) für QGIS. Dazu ein erster, automatisch erzeugter Vorschlag für Vegetation und Maßnahmen zu Ihrem Klimaszenario. Jede Karte nennt Quelle, Auflösung und eine Datenqualitäts-Ampel.</p>
+ <div class="grid g3 maps">
+  <figure><img src="static/samples/02_relief.jpg" alt="Beispielkarte Relief"><figcaption>Relief &amp; Höhenlinien (0,5–1 m, wo das Geländemodell es erlaubt)</figcaption></figure>
+  <figure><img src="static/samples/05_wasser.jpg" alt="Beispielkarte Wasser"><figcaption>Fließwege &amp; Senken – berechnet über die Grundstücksgrenze hinaus</figcaption></figure>
+  <figure><img src="static/samples/09_biomasse.jpg" alt="Beispielkarte Biomasse"><figcaption>Biomasse-Kreislauf: wo Laub anfällt und wo es bleiben könnte</figcaption></figure>
+ </div>
+ <div class="grid g4" style="margin-top:22px">
+  <div class="card"><h3>Gelände</h3>Lage, Schummerung, Höhenlinien, Hangneigung in 5 Klassen (über 20 % kritisch), Exposition.</div>
+  <div class="card"><h3>Wasser</h3>Modellierte Fließwege, Senken, Feuchteindex (TWI), Hinweis auf Kaltluftsammlung.</div>
+  <div class="card"><h3>Sonne &amp; Nutzung</h3>Wintersonne am 21. Dezember, Bodenbedeckung (WorldCover) und OSM-Gebäude.</div>
+  <div class="card"><h3>Kompostobi-Karte</h3>Gehölze, Traufbereiche, Vorschläge für Kompostplatz, Mulchringe, Benjeshecke – und ein erster Pflanzenvorschlag zum gewählten Klimaszenario.</div>
+ </div>
+ <p><a class="btn alt" href="r/demo/">Vollständige Beispiel-Lesung ansehen</a></p>
+<p class="small muted">Beispiel: Botanischer Garten Innsbruck, Geländemodell Land Tirol (tiris).</p>
+</div></section>
+
+<section id="klima"><div class="wrap grid g2">
+ <div><h2>Klimaszenario und erster Pflanzenvorschlag</h2>
+ <p>Sie wählen, mit welchem Klima der Vorschlag rechnen soll: den heutigen Zustand, ein moderates ÖKS15-Szenario (RCP4.5, 2021–2050) oder ein starkes (RCP8.5, 2071–2100). Daraus entsteht – zusammen mit Hang, Feuchte, Sonne und Ihren Bedürfnissen – eine kurze Liste von Gehölzen, Bodendeckern und Maßnahmen, jeweils mit einer Begründung.</p>
+ <p>Die Klimazahlen sind veröffentlichte, österreichweite Mediane aus ÖKS15, nicht eine standortscharfe Prognose. Der Vorschlag ist ein automatischer erster Wurf, kein Pflanzplan und keine Sortenempfehlung.</p></div>
+ <div class="note"><strong>Was die automatische Lesung nicht tut.</strong><br>Sie simuliert keine Gestaltung in Echtzeit und sucht keinen „Sweetspot“ der Produktivität. Dafür ist die gemeinsame Planung da.</div>
+</div></section>
+
+<section id="ablauf"><div class="wrap grid g2">
+ <div><h2>So läuft es</h2>
+ <ol class="steps">
+  <li><strong>Fläche einzeichnen</strong> – Punkt setzen, Umriss zeichnen oder GeoJSON/KML hochladen.</li>
+  <li><strong>Bedürfnisse und Klimaszenario</strong> – Was soll der Ort leisten? Mit welchem Klima soll der erste Vorschlag rechnen?</li>
+  <li><strong>Karten nach wenigen Minuten</strong> – automatisch aus offenen Daten, mit Kurzlesung, offenen Fragen und einem ersten Pflanzen- und Maßnahmenvorschlag.</li>
+  <li><strong>Wenn Sie mögen: gemeinsame Gestaltung</strong> – Gespräch, Begehung, Konzept. Dort vergleichen wir Varianten in Ruhe, bevor etwas gebaut wird.</li>
+ </ol></div>
+ <div><h2>Zahl, was Ihnen die Lesung wert ist</h2>
+ <p>Damit sie für alle zugänglich bleibt, gibt es die Karten zum selbst gewählten Beitrag – auch 0&nbsp;€. Wer mehr gibt, ermöglicht Lesungen für Gemeinschaftsgärten, Schulen und Initiativen.</p>
+ <p class="small muted">Im Prototyp wird nur der gewünschte Beitrag notiert; bezahlt wird noch nichts.</p>
+ <h3 style="margin-top:26px">„KI-gestützt“ heißt hier</h3>
+ <p class="small">Die Berechnung ist klassische Geländeanalyse. Eine automatische Kurzlesung fasst die Kennzahlen in Worte, stellt offene Fragen und schlägt Vegetation und Maßnahmen aus einem editierbaren Katalog vor. Alles ist als automatisch erzeugt gekennzeichnet und ersetzt keinen Blick vor Ort.</p></div>
+</div></section>
+
+<section id="angebot"><div class="wrap">
+ <h2>Vom Lesen zum Gestalten</h2>
+ <p>Die Karten beantworten die erste Frage – und werfen meistens die nächsten auf: Hält der Unterboden Wasser auf? Wohin mit dem Laub? Welche Arten tragen Hitze und Trockenheit? Dann geht es weiter:</p>
+ <div class="grid g4"><div class="card tier"><h3>Standortlesung (Karten)</h3><div class="price">Zahl, was sie Ihnen wert ist</div><p class="small">Automatisch erzeugte Grundlagenkarten, Steckbrief und ein erster Vorschlag für Vegetation und Maßnahmen.</p></div><div class="card tier"><h3>Online-Lesung, 30–45 min</h3><div class="price">Preis auf Anfrage</div><p class="small">Wir gehen Ihre Karten und Bedürfnisse gemeinsam durch: Was heißt das für Ihren Ort, was sind die ersten Schritte?</p></div><div class="card tier"><h3>Begehung vor Ort</h3><div class="price">Preis auf Anfrage</div><p class="small">Spatenprobe, Wasserwege bei Regen, Biomasse-Check: was die Karte nicht sieht.</p></div><div class="card tier"><h3>Konzept &amp; Pflegeplan</h3><div class="price">Preis auf Anfrage</div><p class="small">Eine maßgeschneiderte Gestaltung mit möglichst wenig Aufwand für möglichst viel von dem, was Sie brauchen. In der gemeinsamen Arbeit setzen wir SIMILA ein, um Varianten über Jahre zu vergleichen.</p></div></div>
+ <div class="note" style="margin-top:22px">
+  <strong>In der gemeinsamen Gestaltung simulieren wir mit SIMILA.</strong>
+  SIMILA (Sukzessionale, Iterative Modellierung integraler Landschaftsarchitektur) ist ein Modell, das Tobias für die Planung entwickelt: Auf einem Geländemodell – einschließlich des Einzugsgebiets oberhalb der Fläche – rechnet es in Zehn-Tage-Schritten über Jahre den Wasserhaushalt, Streu- und Biomassekreisläufe, Wachstum und Schatten. So lassen sich Entscheidungen, Gestaltungsmuster und ihre Wechselwirkungen vergleichen, bevor etwas gebaut oder umgegraben wird.
+  <span class="small muted"> SIMILA ist ein konzeptionelles Planungswerkzeug, kein kalibriertes Gutachten und keine Echtzeit-Optimierung. In der automatischen Standortlesung läuft es nicht.</span>
+ </div>
+</div></section>
+
+<section id="tobias"><div class="wrap grid g2" style="align-items:center">
+ <figure><img class="photo" src="static/img/tobias-garten.jpg" alt="Tobias im Garten am Tiroler Studentenheim Wien" style="max-height:520px;object-fit:cover"></figure>
+ <div><h2>Wer liest?</h2>
+ <p>Ich bin Tobias Piegger, studiere Landschaftsplanung an der BOKU und arbeite mit Permakultur seit meinem PDC (2021). Als <a href="https://instagram.com/kompostobi">@kompostobi</a> erzähle ich von Kompost, Mulch und geschlossenen Biomasse-Kreisläufen in Gärten und Parks – und von den Systemen, die ich selbst betreue.</p>
+ <p>Mein Ansatz: vom Muster zum Detail. Erst das Einzugsgebiet verstehen, dann die einzelne Pflanze setzen. Schnittgut ist kein Abfall, sondern die nächstliegende Ressource im Garten.</p>
+ <p><a class="btn earth" href="bestellen/">Ihren Ort lesen lassen</a></p></div>
+</div></section>
+
+<section><div class="wrap"><h2>Kleingedrucktes, groß geschrieben</h2>
+<p class="small">Die Karten sind eine automatisch erzeugte Lesung offener Daten: keine Vermessung, kein Gutachten (Boden, Geotechnik, Hydrologie) und keine Grundlage für Genehmigungen. Der Pflanzen- und Maßnahmenvorschlag ist kein Pflanzplan. Katastergrenzen können um Meter abweichen. Fließwege sind modelliert – Drainagen, Kanäle, Verdichtung und Aufschüttungen sind unbekannt. Erdarbeiten am Hang brauchen eine Prüfung vor Ort, eine Leitungsauskunft und unter Umständen eine Bewilligung. Auflösung und Datum stehen auf jeder Karte. Klimazahlen: ÖKS15, österreichweite Mediane gegenüber 1971–2000.</p>
+<p class="small">Kontakt: <a href="mailto:tobias.piegger@students.boku.ac.at">tobias.piegger@students.boku.ac.at</a></p></div></section>
+</main>
+<footer><div class="wrap grid g2"><div><strong>Kompostobi</strong> · Tobias Piegger · Innsbruck / Wien<br>
+<a href="mailto:tobias.piegger@students.boku.ac.at">tobias.piegger@students.boku.ac.at</a> · <a href="https://instagram.com/kompostobi">@kompostobi</a></div>
+<div><a href="impressum/">Impressum</a> · <a href="datenschutz/">Datenschutz</a><br><span class="small">Karten: basemap.at (CC BY 4.0) · © OpenStreetMap-Mitwirkende (ODbL) · Land Tirol – data.tirol.gv.at (CC BY 4.0) · ESA WorldCover (CC BY 4.0) · Copernicus DEM · Terrain Tiles (AWS Open Data)</span></div></div></footer>
+</body></html>

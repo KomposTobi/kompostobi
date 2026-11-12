@@ -1,0 +1,54 @@
+:root{--green:#1a4d2e;--green2:#2d5f3f;--cream:#f4e4c1;--paper:#faf6ed;--earth:#8b6f47;--earth2:#7a5a36;--ink:#2b2a26;--muted:#5a5a5a;--line:#ddd3bf}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,'Palatino Linotype',Palatino,serif;color:var(--ink);background:var(--paper);line-height:1.6;font-size:18px}
+a{color:var(--green2)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header.site{background:var(--green);color:var(--cream);border-bottom:3px solid var(--cream)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px;gap:12px;flex-wrap:wrap}
+header.site a{color:var(--cream);text-decoration:none}
+.brand{font-weight:700;font-size:1.3rem;letter-spacing:.3px}.brand small{font-weight:400;opacity:.8;margin-left:6px;font-style:italic}
+nav a{margin-left:18px;font-family:system-ui,Arial,sans-serif;font-size:.85rem;text-transform:uppercase;letter-spacing:1px}
+h1,h2,h3{color:var(--green);line-height:1.25;font-weight:600}
+h1{font-size:2.5rem;margin:.2em 0 .3em}h2{font-size:1.75rem;margin-top:0}
+.hero{padding:56px 0 36px}.hero p.lead{font-size:1.25rem;max-width:40em;color:#3c3a33}
+.btn{display:inline-block;background:var(--green);color:var(--cream)!important;padding:13px 24px;border-radius:4px;text-decoration:none;font-family:system-ui,Arial,sans-serif;font-size:1rem;border:0;cursor:pointer}
+.btn.alt{background:transparent;color:var(--green)!important;border:2px solid var(--green)}
+.btn.earth{background:var(--earth2)}
+section{padding:42px 0;border-top:1px solid var(--line)}
+.grid{display:grid;gap:22px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:780px){.g2,.g3,.g4{grid-template-columns:1fr}h1{font-size:1.9rem}nav a{margin-left:10px}}
+.card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px 20px}
+.card h3{margin-top:0;font-size:1.15rem}
+.muted{color:var(--muted)}.small{font-size:.88rem}
+.note{background:#f1ead9;border-left:4px solid var(--earth);padding:14px 18px;border-radius:3px}
+.maps img{width:100%;border:1px solid var(--line);border-radius:4px;background:#fff}
+figure{margin:0}figcaption{font-size:.9rem;color:var(--muted);margin-top:6px}
+.photo{width:100%;border-radius:6px;display:block}
+.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;margin:0 0 14px;padding-left:48px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--earth2);color:#fff;text-align:center;line-height:34px;font-family:system-ui;font-weight:700}
+.tier .price{font-family:system-ui,Arial,sans-serif;color:var(--earth2);font-weight:600;font-size:.95rem}
+form label{display:block;font-weight:600;margin:16px 0 6px}
+input[type=text],input[type=email],input[type=number],textarea,select{width:100%;padding:10px 12px;border:1px solid #c9bfa8;border-radius:4px;font:inherit;font-size:1rem;background:#fff}
+textarea{min-height:96px}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400!important}.check input{margin-top:6px}
+#map{height:460px;border:1px solid var(--line);border-radius:6px}
+.error{background:#fbe9e7;border-left:4px solid #c62828;padding:12px 16px}
+.ok{background:#e8f3ea;border-left:4px solid #2e7d32;padding:12px 16px}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-family:system-ui,Arial,sans-serif}th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:#efe6d2}
+.pill{display:inline-block;padding:2px 9px;border-radius:12px;font-size:.8rem;font-family:system-ui;background:#eee}
+.pill.done{background:#d7ecd9}.pill.error{background:#f6d5d1}.pill.processing,.pill.queued{background:#fbeccb}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:middle}
+footer{background:#efe6d2;padding:28px 0;margin-top:40px;font-size:.88rem;color:#4a463c}
+.hp{position:absolute;left:-5000px}
+.amounts button{margin:0 6px 6px 0;padding:7px 14px;border:1px solid var(--earth);background:#fff;border-radius:16px;cursor:pointer;font:inherit;font-size:.95rem}
+.amounts button.on{background:var(--earth2);color:#fff}
+
+.needs{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;margin:8px 0 18px}
+@media(max-width:780px){.needs{grid-template-columns:1fr}}
+
+/* Static test snapshot only – not used by the live app. */
+.test-banner{background:var(--earth2);color:#faf6ed;text-align:center;padding:9px 18px;
+  font-family:system-ui,Arial,sans-serif;font-size:.92rem;position:sticky;top:0;z-index:2000}
+.test-banner a{color:var(--cream);text-decoration:underline}
+button:disabled,.btn[disabled],button[disabled]{opacity:.55;cursor:not-allowed}
