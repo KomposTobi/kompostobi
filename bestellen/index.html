@@ -15,16 +15,22 @@
 <main>
 <div class="wrap" style="padding-top:30px">
 <h1>Ihren Ort einreichen</h1>
-<p class="lead">Setzen Sie einen Punkt (wir nehmen dann einen Umkreis von 50 m), zeichnen Sie den Umriss Ihrer Fläche oder laden Sie eine GeoJSON-/KML-Datei hoch. Im Prototyp bis 20 ha.</p>
+<p class="lead">Suchen Sie eine Adresse oder klicken Sie auf die Karte: In Österreich übernehmen wir standardmäßig die Grundstücksgrenze aus der Digitalen Katastralmappe (BEV). Benachbarte Grundstücke können Sie dazuklicken oder wieder abwählen. Alternativ zeichnen Sie die Fläche selbst oder laden eine GeoJSON-/KML-Datei hoch. Im Prototyp bis 20 ha.</p>
 
 <form method="get" action="#" id="orderform" onsubmit="return false;">
  <div id="map"></div>
- <p class="small muted" id="aoiinfo">Noch keine Fläche gewählt. Werkzeuge links oben: Polygon, Rechteck oder Punkt.</p>
+ <div id="parcelbox" hidden>
+  <p class="small" id="parcellistlabel" style="margin:0"><strong>Ausgewählte Grundstücke</strong></p>
+  <div class="chips" id="parcelchips"></div>
+ </div>
+ <p class="small muted" id="aoiinfo">Noch keine Fläche gewählt. Adresse suchen oder in die Karte klicken – die Grundstücksgrenze kommt aus der Katastralmappe. Zum selbst Zeichnen: Werkzeuge links oben (Polygon, Rechteck oder Punkt mit 50-m-Umkreis).</p>
+ <p class="small muted" id="katasterhinweis" hidden></p>
  <div class="grid g2">
   <div><label for="file">…oder Datei hochladen (GeoJSON, KML)</label><input type="file" id="file" accept=".geojson,.json,.kml"></div>
   <div><label for="search">Ort suchen (Adresse oder Koordinaten „47.27, 11.39“)</label><input type="text" id="search" placeholder="z. B. Hötting, Innsbruck"></div>
  </div>
  <input type="hidden" name="geometry" id="geometry" value=''>
+ <input type="hidden" name="geometry_origin" id="geometry_origin" value="">
  <div class="grid g2">
   <div><label for="name">Name</label><input type="text" id="name" name="name" required value=""></div>
   <div><label for="email">E-Mail (dorthin kommt der Link zu Ihren Karten)</label><input type="email" id="email" name="email" required value=""></div>
@@ -79,7 +85,7 @@
  <label class="check"><input type="checkbox" name="consent" value="1" required> <span>Ich bin einverstanden, dass meine Angaben (Name, E-Mail, Fläche, Bedürfnisse, Klimaszenario) gespeichert und zur Erstellung der Karten sowie für eine Rückmeldung von Tobias Piegger verwendet werden. Widerruf jederzeit per E-Mail. <a href="../datenschutz/" target="_blank">Datenschutz</a></span></label>
  <div class="hp"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
  <p style="margin-top:22px"><button class="btn" type="submit" disabled title="Testversion – Bestellungen sind noch nicht aktiv">Karten erstellen lassen</button></p>
- <p class="small muted">Die Karten werden automatisch berechnet und sind keine Vermessung und kein Gutachten. Der Pflanzenvorschlag ist kein Pflanzplan.</p>
+ <p class="small muted">Die Karten werden automatisch berechnet und sind keine Vermessung und kein Gutachten. Der Pflanzenvorschlag ist kein Pflanzplan. DKM-Grenzen sind nicht rechtsverbindlich.</p>
 </form></div>
 </main>
 <footer><div class="wrap grid g2"><div><strong>Kompostobi</strong> · Tobias Piegger · Innsbruck / Wien<br>
@@ -96,19 +102,196 @@ const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZo
 ortho.addTo(map);
 L.control.layers({'Orthofoto (basemap.at)': ortho, 'Grundkarte grau (basemap.at)': grau, 'OpenStreetMap (außerhalb AT)': osm}).addTo(map);
 const drawn = new L.FeatureGroup().addTo(map);
+const cadastreLayer = L.geoJSON(null, {
+  style: () => ({color:'#7a5a36', weight:3, fillColor:'#c4a574', fillOpacity:0.28}),
+  onEachFeature: (feat, layer) => {
+    const p = feat.properties || {};
+    if (p.label) layer.bindTooltip(p.label, {sticky:true});
+  }
+}).addTo(map);
 map.addControl(new L.Control.Draw({edit: {featureGroup: drawn}, draw: {polyline: false, circle: false, circlemarker: false, marker: true,
   polygon: {allowIntersection: false, showArea: true}, rectangle: true}}));
-const geomField = document.getElementById('geometry'), info = document.getElementById('aoiinfo');
+const geomField = document.getElementById('geometry');
+const originField = document.getElementById('geometry_origin');
+const info = document.getElementById('aoiinfo');
+const hint = document.getElementById('katasterhinweis');
+const box = document.getElementById('parcelbox');
+const chips = document.getElementById('parcelchips');
+const selected = new Map(); // id -> parcel
+let drawing = false;
+let lastDisclaimer = '';
+
 function areaOf(layer){ if(layer.getLatLngs){ return L.GeometryUtil.geodesicArea(layer.getLatLngs()[0]); } return Math.PI*50*50; }
-function setGeom(layer){
+function fmtArea(m2){ return (m2/10000).toFixed(2).replace('.', ',') + ' ha (' + Math.round(m2).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f') + ' m²)'; }
+
+function setDrawnGeom(layer){
+  selected.clear(); renderParcels();
+  originField.value = 'drawn';
   drawn.clearLayers(); drawn.addLayer(layer);
   const gj = layer.toGeoJSON().geometry; geomField.value = JSON.stringify(gj);
   const a = areaOf(layer);
-  info.textContent = (gj.type === 'Point' ? 'Punkt gesetzt – Umkreis 50 m (ca. 0,8 ha).' : 'Fläche: ' + (a/10000).toFixed(2).replace('.', ',') + ' ha') + (a > 200000 ? ' – zu groß (max. 20 ha)!' : '');
+  info.textContent = (gj.type === 'Point' ? 'Punkt gesetzt – Umkreis 50 m (ca. 0,8 ha).' : 'Fläche selbst gezeichnet: ' + fmtArea(a)) + (a > 200000 ? ' – zu groß (max. 20 ha)!' : '');
+  hint.hidden = true;
 }
-map.on(L.Draw.Event.CREATED, e => setGeom(e.layer));
-map.on(L.Draw.Event.EDITED, e => e.layers.eachLayer(setGeom));
-if (geomField.value) { try { const l = L.geoJSON(JSON.parse(geomField.value)).getLayers()[0]; setGeom(l); map.fitBounds(drawn.getBounds(), {maxZoom: 18}); } catch(e){} }
+
+function syncCadastreGeometry(){
+  drawn.clearLayers();
+  const feats = [...selected.values()].map(p => ({type:'Feature', properties:p, geometry:p.geometry}));
+  if (!feats.length){
+    cadastreLayer.clearLayers();
+    geomField.value = '';
+    originField.value = '';
+    box.hidden = true;
+    hint.hidden = true;
+    info.textContent = 'Noch keine Fläche gewählt. Adresse suchen oder in die Karte klicken.';
+    return;
+  }
+  const fc = {type:'FeatureCollection', features:feats};
+  cadastreLayer.clearLayers(); cadastreLayer.addData(fc);
+  geomField.value = JSON.stringify(fc);
+  originField.value = 'kataster';
+  const area = [...selected.values()].reduce((s,p) => s + (p.area_m2||0), 0);
+  const labels = [...selected.values()].map(p => p.label || ('Gst. ' + p.gnr)).join('; ');
+  info.textContent = 'Kataster: ' + labels + (area > 200000 ? ' – zu groß (max. 20 ha)!' : '');
+  box.hidden = false;
+  chips.innerHTML = '';
+  for (const p of selected.values()){
+    const el = document.createElement('span'); el.className = 'chip';
+    el.innerHTML = '<span></span><button type="button" aria-label="Entfernen">×</button>';
+    el.querySelector('span').textContent = p.label || ('Gst. ' + p.gnr);
+    const id = p.id;
+    el.querySelector('button').addEventListener('click', () => { selected.delete(id); syncCadastreGeometry(); });
+    chips.appendChild(el);
+  }
+  hint.hidden = !lastDisclaimer;
+  if (lastDisclaimer){
+    const statuses = [...new Set([...selected.values()].map(p => p.rstatus_label).filter(Boolean))];
+    hint.textContent = lastDisclaimer + (statuses.length ? ' Rechtsstatus der Auswahl: ' + statuses.join(', ') + '.' : '');
+  }
+  if (cadastreLayer.getBounds().isValid()) map.fitBounds(cadastreLayer.getBounds(), {maxZoom: 19, padding:[24,24]});
+}
+function renderParcels(){ /* chips rebuilt in sync */ }
+
+async function fetchParcel(lat, lon){
+  const qs = 'lon=' + encodeURIComponent(lon) + '&lat=' + encodeURIComponent(lat) + '&neighbors=true';
+  try {
+    const r = await fetch('#' + qs);
+    if (r.ok) return r.json();
+  } catch (e) { /* static snapshot: no backend, try BEV directly below */ }
+  return lookupParcelClient(lat, lon);
+}
+
+/* Fallback for the static GitHub-Pages preview (no FastAPI). BEV WMS has CORS *. */
+async function lookupParcelClient(lat, lon){
+  const inAt = lon >= 9.4 && lon <= 17.3 && lat >= 46.3 && lat <= 49.1;
+  if (!inAt) return {ok:false, code:'outside_at', message:'Die Digitale Katastralmappe gilt nur in Österreich. Bitte zeichnen Sie die Fläche selbst oder laden Sie eine Datei hoch.'};
+  try {
+    const dest = '+proj=lcc +lat_1=49 +lat_2=46 +lat_0=47.5 +lon_0=13.33333333333333 +x_0=400000 +y_0=400000 +ellps=GRS80 +units=m +no_defs';
+    // Approximate EPSG:3416 with a small geographic offset conversion via dest mercator is error-prone
+    // without proj; use a geographic WMS request in 3416 via a well-known formula:
+    const xy = await project3416(lon, lat);
+    const half = 40;
+    const bbox = (xy.y-half) + ',' + (xy.x-half) + ',' + (xy.y+half) + ',' + (xy.x+half);
+    const url = 'https://data.bev.gv.at/geoserver/BEVdataKAT/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetFeatureInfo'
+      + '&LAYERS=BEVdataKAT:DKM_GST&QUERY_LAYERS=BEVdataKAT:DKM_GST&STYLES=&CRS=EPSG:3416'
+      + '&BBOX=' + bbox + '&WIDTH=101&HEIGHT=101&I=50&J=50&FEATURE_COUNT=8&INFO_FORMAT=application/json';
+    const r = await fetch(url);
+    const j = await r.json();
+    const f = (j.features || [])[0];
+    if (!f) return {ok:false, code:'not_found', message:'An dieser Stelle wurde kein Grundstück in der Katastralmappe gefunden. Bitte zeichnen Sie die Fläche selbst.'};
+    const p = clientFeatureToParcel(f);
+    return {ok:true, parcel:p, neighbors:[], source:{attribution:'Datenquelle: BEV – Bundesamt für Eich- und Vermessungswesen, Digitale Katastralmappe'},
+      disclaimer:'Die Grenzen der Digitalen Katastralmappe sind nicht rechtsverbindlich und ersetzen keine Vermessung. Je nach Eintragung gilt der Grundsteuerkataster oder der Grenzkataster. Für Eigentum und Grenzen ist das Grundbuch maßgebend.'};
+  } catch (e) {
+    return {ok:false, code:'error', message:'Die Grundstücksgrenze konnte gerade nicht geladen werden. Bitte zeichnen Sie die Fläche selbst oder versuchen Sie es erneut.'};
+  }
+}
+
+// ETRS89 / Austria Lambert (EPSG:3416), enough for a GetFeatureInfo window.
+function project3416(lon, lat){
+  const toRad = d => d * Math.PI / 180;
+  const a = 6378137.0, f = 1/298.257222101, e2 = 2*f - f*f, e = Math.sqrt(e2);
+  const lat0 = toRad(47.5), lon0 = toRad(13.33333333333333);
+  const lat1 = toRad(49), lat2 = toRad(46), k0x = 400000, k0y = 400000;
+  function m(phi){ const sinp = Math.sin(phi); return Math.cos(phi) / Math.sqrt(1 - e2 * sinp * sinp); }
+  function t(phi){ const sinp = Math.sin(phi); return Math.tan(Math.PI/4 - phi/2) / Math.pow((1 - e*sinp)/(1 + e*sinp), e/2); }
+  const m1 = m(lat1), m2 = m(lat2), t0 = t(lat0), t1 = t(lat1), t2 = t(lat2);
+  const n = (Math.log(m1) - Math.log(m2)) / (Math.log(t1) - Math.log(t2));
+  const F = m1 / (n * Math.pow(t1, n));
+  const rho0 = a * F * Math.pow(t0, n);
+  const phi = toRad(lat), lam = toRad(lon);
+  const rho = a * F * Math.pow(t(phi), n);
+  const theta = n * (lam - lon0);
+  return {x: k0x + rho * Math.sin(theta), y: k0y + rho0 - rho * Math.cos(theta)};
+}
+function unproject3416(x, y){
+  // invert approximately via local numeric inverse is heavy; use a short Newton-like iteration with project3416
+  let lon = 13.33333333333333, lat = 47.5;
+  for (let i=0;i<8;i++){
+    const p = project3416(lon, lat);
+    const e = project3416(lon+0.0002, lat), n = project3416(lon, lat+0.0002);
+    const dx = e.x-p.x, dy = e.y-p.y, dx2 = n.x-p.x, dy2 = n.y-p.y;
+    const det = dx*dy2 - dy*dx2 || 1;
+    const ex = x-p.x, ey = y-p.y;
+    lon += 0.0002 * (ex*dy2 - ey*dx2) / det;
+    lat += 0.0002 * (dx*ey - dy*ex) / det;
+  }
+  return [lon, lat];
+}
+function clientFeatureToParcel(f){
+  const props = f.properties || {};
+  const g = f.geometry;
+  let geom = g;
+  if (g && g.coordinates && (g.type==='Polygon' || g.type==='MultiPolygon')){
+    const walk = c => Array.isArray(c[0]) ? c.map(walk) : unproject3416(c[0], c[1]);
+    geom = {type:g.type, coordinates: walk(g.coordinates)};
+  }
+  const ring = (geom.type==='Polygon' ? geom.coordinates[0] : (geom.coordinates[0]||[])[0]) || [];
+  let area = 0;
+  for (let i=0;i<ring.length-1;i++){
+    const a = project3416(ring[i][0], ring[i][1]), b = project3416(ring[i+1][0], ring[i+1][1]);
+    area += a.x*b.y - b.x*a.y;
+  }
+  area = Math.abs(area)/2;
+  const kg = String(props.KG||''), gnr = String(props.GNR||'');
+  const rstatus = String(props.RSTATUS||'').toUpperCase();
+  const rlabel = rstatus==='G' ? 'Grenzkataster' : (rstatus==='E' ? 'Grundsteuerkataster' : rstatus);
+  const label = 'Gst. ' + gnr + ', KG ' + kg + ', ' + Math.round(area).toLocaleString('de-AT') + ' m²';
+  return {id: kg+'|'+gnr, kg, gnr, rstatus, rstatus_label:rlabel, area_m2: Math.round(area*10)/10, geometry: geom, label};
+}
+
+async function pickParcel(latlng, replaceIfEmpty){
+  info.textContent = 'Grundstücksgrenze wird geladen …';
+  const res = await fetchParcel(latlng.lat, latlng.lng);
+  lastDisclaimer = (res && res.disclaimer) || lastDisclaimer;
+  if (!res || !res.ok){
+    if (!selected.size){
+      info.textContent = (res && res.message) || 'Kein Grundstück gefunden. Sie können die Fläche selbst zeichnen.';
+      hint.hidden = false;
+      hint.textContent = (res && res.message) || '';
+    } else {
+      info.textContent = (res && res.message) || 'An dieser Stelle kein weiteres Grundstück.';
+    }
+    return;
+  }
+  const p = res.parcel;
+  if (replaceIfEmpty && selected.size===0){
+    selected.set(p.id, p);
+  } else if (selected.has(p.id)){
+    selected.delete(p.id);
+  } else {
+    selected.set(p.id, p);
+  }
+  syncCadastreGeometry();
+}
+
+map.on(L.Draw.Event.DRAWSTART, () => { drawing = true; });
+map.on(L.Draw.Event.DRAWSTOP, () => { drawing = false; });
+map.on(L.Draw.Event.CREATED, e => { drawing = false; setDrawnGeom(e.layer); });
+map.on(L.Draw.Event.EDITED, e => e.layers.eachLayer(setDrawnGeom));
+map.on('click', ev => { if (drawing) return; pickParcel(ev.latlng, selected.size===0); });
+
+if (geomField.value) { try { const l = L.geoJSON(JSON.parse(geomField.value)).getLayers()[0]; setDrawnGeom(l); map.fitBounds(drawn.getBounds(), {maxZoom: 18}); } catch(e){} }
 document.getElementById('file').addEventListener('change', ev => {
   ev.target.value = '';
   info.textContent = 'Testversion: Datei-Upload zur Auswertung ist nicht aktiv.';
@@ -116,13 +299,22 @@ document.getElementById('file').addEventListener('change', ev => {
 document.getElementById('search').addEventListener('keydown', async ev => {
   if (ev.key !== 'Enter') return; ev.preventDefault();
   const q = ev.target.value.trim(); const m = q.match(/^(-?\d+[.,]\d+)\s*[,; ]\s*(-?\d+[.,]\d+)$/);
-  if (m) { map.setView([parseFloat(m[1].replace(',', '.')), parseFloat(m[2].replace(',', '.'))], 18); return; }
-  const r = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=at,de,it,ch&q=' + encodeURIComponent(q));
-  const j = await r.json(); if (j[0]) map.setView([+j[0].lat, +j[0].lon], 17); else info.textContent = 'Ort nicht gefunden.';
+  let lat, lon;
+  if (m) {
+    lat = parseFloat(m[1].replace(',', '.')); lon = parseFloat(m[2].replace(',', '.'));
+  } else {
+    const r = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=at,de,it,ch&q=' + encodeURIComponent(q));
+    const j = await r.json();
+    if (!j[0]) { info.textContent = 'Ort nicht gefunden.'; return; }
+    lat = +j[0].lat; lon = +j[0].lon;
+  }
+  map.setView([lat, lon], 18);
+  selected.clear();
+  await pickParcel({lat, lng: lon}, true);
 });
 document.querySelectorAll('#amounts button').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('#amounts button').forEach(x => x.classList.remove('on')); b.classList.add('on');
   document.getElementById('pwyw_amount').value = b.dataset.v; }));
-document.getElementById('orderform').addEventListener('submit', ev => { if (!geomField.value) { ev.preventDefault(); info.textContent = 'Bitte zuerst eine Fläche oder einen Punkt auf der Karte wählen.'; info.scrollIntoView({behavior:'smooth', block:'center'}); } });
+document.getElementById('orderform').addEventListener('submit', ev => { if (!geomField.value) { ev.preventDefault(); info.textContent = 'Bitte zuerst eine Fläche wählen (Kataster, Zeichnung oder Datei).'; info.scrollIntoView({behavior:'smooth', block:'center'}); } });
 </script>
 </body></html>
