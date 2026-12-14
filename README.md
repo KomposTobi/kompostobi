@@ -10,7 +10,7 @@
 
 - Startseite, Impressum- und Datenschutz-Entwürfe
 - Bestellformular als Ansicht (Karte mit basemap.at / OSM über HTTPS, Zeichnen, Ortssuche)
-- Beispiel-Standortlesungen: Botanischer Garten Innsbruck (Test) (Pfad r/demo/, ÖKS15-Szenario „stark“), 11 Karten, PDF, Pflanzen- und Maßnahmenvorschlag; zusätzlich Kranewitterstraße 31, 6020 Innsbruck (Pfad r/kranewitterstrasse/)
+- Beispiel-Standortlesung: Botanischer Garten Innsbruck (Test) (Pfad r/demo/, ÖKS15-Szenario „stark“), 11 Karten, PDF, Pflanzen- und Maßnahmenvorschlag
 - Bestellformular: in Österreich Grundstücksgrenze aus der Digitalen Katastralmappe (BEV, WMS GetFeatureInfo, CORS *). Ohne Backend nutzt die Vorschau denselben öffentlichen Dienst direkt im Browser (EPSG:3416).
 
 ## Was abgeschaltet ist
